@@ -12,7 +12,7 @@ jobs:
     steps:
     - name: Check if comment is from collaborator
       id: check
-      uses: actions/github-script@v6
+      uses: actions/github-script@v9
       with:
         script: |
           const { data: collaborators } = await github.rest.repos.listCollaborators({
@@ -27,7 +27,7 @@ jobs:
     - name: Get PR details
       if: steps.check.outputs.result == 'true'
       id: pr
-      uses: actions/github-script@v6
+      uses: actions/github-script@v9
       with:
         script: |
           const { data: pr } = await github.rest.pulls.get({
