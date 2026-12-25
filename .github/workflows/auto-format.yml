@@ -43,7 +43,7 @@ jobs:
 
     - name: Checkout PR
       if: steps.check.outputs.result == 'true'
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         ref: ${{ fromJSON(steps.pr.outputs.result).head_ref }}
